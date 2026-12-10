@@ -1,0 +1,21 @@
+[Unit]
+Description=Separar duplicatas - painel (somente 127.0.0.1)
+After=network.target
+
+[Service]
+Type=simple
+User=separar
+Group=separar
+StateDirectory=separar-duplicatas
+ExecStart=/opt/separar-duplicatas/.venv/bin/python -m separar_duplicatas painel --porta 8766 --dados /var/lib/separar-duplicatas
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+# O operador deve incluir aqui as pastas de mídia (canônico, origens, reserva)
+# que o painel poderá alterar, ex.: /srv/midia.
+ReadWritePaths=/var/lib/separar-duplicatas /srv/midia
+
+[Install]
+WantedBy=multi-user.target

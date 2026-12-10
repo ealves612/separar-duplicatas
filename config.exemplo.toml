@@ -1,0 +1,22 @@
+nome = "Acervo de fotos"                 # obrigatório, 1–80 caracteres
+estado = "~/.local/state/separar_duplicatas/acervo-de-fotos"  # diretório; obrigatório
+workers = 4                              # 1–32; padrão 4
+limite_ensaio = 0                        # 0 = sem limite; N = processa só N mídias por origem
+# extensoes = [".jpg", ".png", ".mp4"]   # opcional; minúsculas com ponto
+
+[seguranca]                              # opcional
+exigir_montagem = false                  # padrão false
+permitir_disco_do_sistema = false        # padrão false
+
+[canonico]
+caminho = "/srv/midia/canonico"
+# rotulo = "..."                         # opcional: confere o LABEL do findmnt
+
+[[origens]]                              # uma ou mais, processadas nesta ordem
+caminho = "/srv/midia/origem"
+# nome = "Origem 1"                      # opcional, só exibição
+# rotulo = "..."
+
+[reserva]                                # opcional
+caminho = "/srv/midia/reserva"
+# rotulo = "..."

@@ -1,0 +1,6 @@
+
+[dev]
+pytest>=8
+
+[exif]
+Pillow>=10

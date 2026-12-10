@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="token" content="__TOKEN__">
+  <title>Separação de duplicatas</title>
+  <link rel="stylesheet" href="/estatico/app.css">
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="cabecalho__texto">
+      <h1 class="titulo-pagina">Separação de duplicatas</h1>
+      <p class="subtitulo">Simule e aplique a separação de arquivos duplicados contra a pasta canônica, um trabalho por vez.</p>
+    </div>
+    <span id="badge-situacao" class="badge badge--neutro" hidden>—</span>
+  </header>
+
+  <main class="pagina">
+    <div id="alertas" class="alertas" role="region" aria-label="Alertas" aria-live="polite"></div>
+
+    <section class="cartao" aria-labelledby="t-trabalhos">
+      <h2 id="t-trabalhos" class="titulo-secao">Trabalhos</h2>
+      <ul id="lista-trabalhos" class="lista-trabalhos"></ul>
+      <div id="vazio-trabalhos" class="vazio" hidden>
+        <svg class="vazio__icone" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" focusable="false">
+          <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+        <p>Nenhum trabalho ainda. Informe a pasta canônica e ao menos uma origem.</p>
+      </div>
+    </section>
+
+    <section class="cartao" id="detalhe" aria-labelledby="t-detalhe" hidden>
+      <h2 id="t-detalhe" class="titulo-secao">Trabalho selecionado: <span id="detalhe-nome"></span></h2>
+
+      <div class="barra" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barra">
+        <div class="barra__preenchimento" id="barra-preenchimento"></div>
+      </div>
+
+      <dl class="metadados" id="metadados">
+        <div class="meta"><dt class="rotulo">Fase</dt><dd class="valor" data-campo="fase">—</dd></div>
+        <div class="meta"><dt class="rotulo">Etapa</dt><dd class="valor" data-campo="etapa">—</dd></div>
+        <div class="meta"><dt class="rotulo">Volume</dt><dd class="valor valor--caminho" data-campo="volume">—</dd></div>
+        <div class="meta"><dt class="rotulo">Último arquivo</dt><dd class="valor valor--caminho" data-campo="ultimo">—</dd></div>
+        <div class="meta"><dt class="rotulo">Feitos / total</dt><dd class="valor" data-campo="feitos">—</dd></div>
+        <div class="meta"><dt class="rotulo">Bytes</dt><dd class="valor" data-campo="bytes">—</dd></div>
+        <div class="meta"><dt class="rotulo">MB/s</dt><dd class="valor" data-campo="mb_s">—</dd></div>
+        <div class="meta"><dt class="rotulo">Arquivos/s</dt><dd class="valor" data-campo="un_s">—</dd></div>
+        <div class="meta"><dt class="rotulo">Tempo restante</dt><dd class="valor" data-campo="eta">—</dd></div>
+      </dl>
+
+      <ul id="notas" class="notas" hidden></ul>
+
+      <div class="acoes">
+        <div class="bloco-acao" aria-labelledby="t-fluxo">
+          <h3 id="t-fluxo" class="titulo-bloco">Fluxo</h3>
+          <div class="campo">
+            <label for="fase" class="rotulo">Fase</label>
+            <select id="fase">
+              <option value="inventario">Inventário</option>
+              <option value="origem">Origem</option>
+              <option value="extras">Extras</option>
+              <option value="reserva">Reserva</option>
+              <option value="tudo" selected>Tudo</option>
+            </select>
+          </div>
+          <button type="button" id="btn-simular" class="btn btn--primario">Simular</button>
+        </div>
+
+        <div class="bloco-acao bloco-acao--decisao" aria-labelledby="t-decisao">
+          <h3 id="t-decisao" class="titulo-bloco">Decisão</h3>
+          <div class="campo">
+            <label for="confirmacao" class="rotulo">Confirmação</label>
+            <input type="text" id="confirmacao" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" aria-describedby="ajuda-confirmacao">
+            <p id="ajuda-confirmacao" class="ajuda">Digite APLICAR para mover arquivos. Sem isso, nada é copiado nem apagado.</p>
+          </div>
+          <button type="button" id="btn-aplicar" class="btn btn--perigo" disabled>Aplicar</button>
+        </div>
+
+        <div class="bloco-acao bloco-acao--parar" id="bloco-parar" hidden>
+          <button type="button" id="btn-parar" class="btn btn--contorno">Parar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="cartao" aria-labelledby="t-novo">
+      <h2 id="t-novo" class="titulo-secao">Novo trabalho</h2>
+      <form id="form-novo" class="formulario" novalidate>
+        <div class="campo">
+          <label for="f-nome" class="rotulo">Nome</label>
+          <input type="text" id="f-nome" required autocomplete="off" autocapitalize="sentences" inputmode="text">
+        </div>
+        <div class="campo">
+          <label for="f-canonico" class="rotulo">Pasta canônica</label>
+          <input type="text" id="f-canonico" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text">
+        </div>
+        <div class="campo">
+          <label for="f-origens" class="rotulo">Origens (uma por linha)</label>
+          <textarea id="f-origens" rows="4" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text"></textarea>
+        </div>
+        <div class="campo">
+          <label for="f-reserva" class="rotulo">Reserva (opcional)</label>
+          <input type="text" id="f-reserva" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text">
+        </div>
+        <div class="campo campo--curto">
+          <label for="f-workers" class="rotulo">Workers</label>
+          <input type="number" id="f-workers" min="1" step="1" inputmode="numeric" autocomplete="off">
+        </div>
+        <div class="campo campo--curto">
+          <label for="f-limite" class="rotulo">Limite de ensaio</label>
+          <input type="number" id="f-limite" min="1" step="1" inputmode="numeric" autocomplete="off">
+        </div>
+        <div class="formulario__rodape">
+          <button type="submit" id="btn-criar" class="btn btn--primario">Criar trabalho</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="/estatico/app.js"></script>
+</body>
+</html>

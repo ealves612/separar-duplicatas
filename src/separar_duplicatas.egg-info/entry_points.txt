@@ -1,0 +1,2 @@
+[console_scripts]
+separar-duplicatas = separar_duplicatas.cli:main

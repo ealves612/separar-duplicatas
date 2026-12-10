@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "separar-duplicatas"
+version = "1.0.0"
+description = "Separação de duplicatas de mídia contra um acervo canônico, com simulação por padrão."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Emanuel Alves" }]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+exif = ["Pillow>=10"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+separar-duplicatas = "separar_duplicatas.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+separar_duplicatas = ["painel/estatico/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
